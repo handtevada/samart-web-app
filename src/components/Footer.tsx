@@ -1,88 +1,57 @@
-import React from "react";
 import Link from "next/link";
-import { Baby, MapPin, Phone, Clock } from "lucide-react";
+import { external, site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-gray-50 pt-16 border-t border-gray-200">
-      <div className="container mx-auto px-4 pb-12">
-        <div className="grid md:grid-cols-3 gap-12">
-          <div>
-            <div className="flex items-center gap-2 mb-6">
-              <Baby className="h-6 w-6 text-orange-500" />
-              <span className="font-bold text-xl text-gray-900">
-                SAMART EDU-CARE
-              </span>
-            </div>
-            <p className="text-gray-500 mb-6 leading-relaxed">
-              ดูแลลูกน้อยด้วยความรักและความเชี่ยวชาญ สถานที่ปลอดภัย
-              พัฒนาการสมวัย
-            </p>
-          </div>
-
-          <div>
-            <h3 className="font-bold text-gray-900 mb-4 text-lg">
-              Contact Info
-            </h3>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-gray-600">
-                <MapPin className="w-5 h-5 text-orange-500 mt-1 shrink-0" />
-                <span>
-                  ซอยรังสิต-นครนายก 57 <br />
-                  ถ.รังสิต-นครนายก ตำบลประชาธิปัตย์ <br />
-                  อำเภอธัญบุรี ปทุมธานี 12130
-                </span>
-              </li>
-              <li className="flex items-center gap-3 text-gray-600">
-                <Phone className="w-5 h-5 text-orange-500 shrink-0" />
-                <a href="tel:0615461614" className="hover:text-orange-600">
-                  061-546-1614
-                </a>
-              </li>
-              <li className="flex items-center gap-3 text-gray-600">
-                <Clock className="w-5 h-5 text-orange-500 shrink-0" />
-                <span>จันทร์ - ศุกร์: 07:00 - 17:00</span>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-bold text-gray-900 mb-4 text-lg">
-              Quick Links
-            </h3>
-            <div className="grid grid-cols-2 gap-2 text-gray-600">
-              <Link href="/" className="hover:text-orange-500">
-                Home
-              </Link>
-              <Link href="/services" className="hover:text-orange-500">
-                Services
-              </Link>
-              <Link href="/about" className="hover:text-orange-500">
-                About Us
-              </Link>
-              <Link
-                href="https://www.facebook.com/samarteducarenursery"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-orange-500"
-              >
-                Promotion
-              </Link>
-              <Link href="/careers" className="hover:text-orange-500">
-                Careers
-              </Link>
-              <Link href="/contact" className="hover:text-orange-500">
-                Contact
-              </Link>
-            </div>
-          </div>
+    <footer className="bg-orange">
+      <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:py-20">
+        <div>
+          <p className="text-2xl leading-snug font-bold md:text-3xl">แวะมาดูสถานที่ก่อนได้</p>
+          <a
+            href={site.phoneHref}
+            className="mt-3 inline-block text-4xl font-bold hover:underline md:text-5xl"
+          >
+            {site.phone}
+          </a>
+          <p className="mt-3">จันทร์ – ศุกร์ 07:00 – 17:00 น.</p>
         </div>
+        <address className="not-italic">
+          สามารถเอ็ดดูแคร์เนอสเซอรี่
+          <br />
+          เลขที่ 9 ซ.รังสิต-นครนายก 57
+          <br />
+          ต.ประชาธิปัตย์ อ.ธัญบุรี
+          <br />
+          จ.ปทุมธานี 12130
+        </address>
+        <nav aria-label="ลิงก์ท้ายหน้า" className="grid grid-cols-2 content-start gap-x-4">
+          <Link href="/services" className="hover:underline">
+            บริการ
+          </Link>
+          <a href={site.line} {...external} className="hover:underline">
+            LINE
+          </a>
+          <Link href="/about" className="hover:underline">
+            เกี่ยวกับเรา
+          </Link>
+          <a href={site.messenger} {...external} className="hover:underline">
+            Messenger
+          </a>
+          <Link href="/careers" className="hover:underline">
+            ร่วมงานกับเรา
+          </Link>
+          <a href={site.facebook} {...external} className="hover:underline">
+            Facebook
+          </a>
+          <Link href="/contact" className="hover:underline">
+            ติดต่อ
+          </Link>
+          <a href={`mailto:${site.email}`} className="hover:underline">
+            อีเมล
+          </a>
+        </nav>
       </div>
-      <div className="bg-orange-500 py-4">
-        <div className="container mx-auto px-4 text-white text-center text-sm">
-          ©2026 Samart Edu-Care Nursery. All rights reserved.
-        </div>
-      </div>
+      <p className="wrap pb-6 text-sm">© 2026 Samart Edu-Care Nursery</p>
     </footer>
   );
 }

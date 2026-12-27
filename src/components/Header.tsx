@@ -1,159 +1,76 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Baby, Phone, Menu, X } from "lucide-react";
+import { external, site } from "@/lib/site";
+
+const links = [
+  { href: "/", label: "หน้าแรก" },
+  { href: "/services", label: "บริการ" },
+  { href: "/about", label: "เกี่ยวกับเรา" },
+  { href: site.facebook, label: "โปรโมชั่น" },
+  { href: "/careers", label: "ร่วมงานกับเรา" },
+  { href: "/contact", label: "ติดต่อ" },
+];
 
 export default function Header() {
   const pathname = usePathname();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const items = links.map(({ href, label }) => {
+    const current = pathname === href;
+    return (
+      <Link
+        key={href}
+        href={href}
+        onClick={() => setOpen(false)}
+        aria-current={current ? "page" : undefined}
+        className={`border-b-[3px] py-2 hover:border-orange lg:py-1 ${
+          current ? "border-orange font-semibold" : "border-transparent"
+        }`}
+        {...(href.startsWith("http") ? external : {})}
+      >
+        {label}
+      </Link>
+    );
+  });
 
   return (
-    <header className="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-orange-100 shadow-sm">
-      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
-        <Link
-          href="/"
-          className="font-bold text-xl md:text-2xl text-orange-600 flex items-center gap-2"
-        >
-          <Baby className="h-8 w-8" />
-          <span>Samart Edu-Care Nursery</span>
+    <header className="bg-white">
+      <div className="wrap flex items-center justify-between gap-6 py-4">
+        <Link href="/" className="leading-tight">
+          <span className="block text-lg font-bold md:text-xl">สามารถเอ็ดดูแคร์</span>
+          <span className="block text-xs text-ink-soft md:text-sm">Samart Edu-Care Nursery</span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8 font-medium text-gray-600">
-          <Link
-            href="/"
-            className={`hover:text-orange-500 transition-colors ${
-              pathname === "/" ? "text-orange-600 font-bold" : ""
-            }`}
-          >
-            Home
-          </Link>
-          <Link
-            href="/about"
-            className={`hover:text-orange-500 transition-colors ${
-              pathname === "/about" ? "text-orange-600 font-bold" : ""
-            }`}
-          >
-            About Us
-          </Link>
-          <Link
-            href="/services"
-            className={`hover:text-orange-500 transition-colors ${
-              pathname === "/services" ? "text-orange-600 font-bold" : ""
-            }`}
-          >
-            Services
-          </Link>
-          <Link
-            href="https://www.facebook.com/samarteducarenursery"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-orange-500 transition-colors"
-          >
-            Promotion
-          </Link>
-          <Link
-            href="/careers"
-            className={`hover:text-orange-500 transition-colors ${
-              pathname === "/careers" ? "text-orange-600 font-bold" : ""
-            }`}
-          >
-            Careers
-          </Link>
-          <Link
-            href="/contact"
-            className={`hover:text-orange-500 transition-colors ${
-              pathname === "/contact" ? "text-orange-600 font-bold" : ""
-            }`}
-          >
-            Contact
-          </Link>
+        <nav className="hidden gap-7 lg:flex" aria-label="เมนูหลัก">
+          {items}
         </nav>
 
         <div className="flex items-center gap-4">
-          <a
-            href="tel:0615461614"
-            className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full font-semibold transition-all transform hover:scale-105 shadow-md"
-          >
-            <Phone className="h-4 w-4" />
-            <span className="hidden sm:inline">Call Now: 061-546-1614</span>
-            <span className="sm:hidden">Call</span>
+          <a href={site.phoneHref} className="link whitespace-nowrap max-sm:text-sm">
+            {site.phone}
           </a>
-
           <button
-            className="lg:hidden text-gray-600 hover:text-orange-600 transition-colors"
-            onClick={toggleMenu}
-            aria-label="Toggle menu"
+            type="button"
+            className="rounded-md border-2 border-ink px-3 py-1 font-semibold lg:hidden"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            {open ? "ปิด" : "เมนู"}
           </button>
         </div>
       </div>
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-white border-b border-orange-100 shadow-lg animate-in slide-in-from-top-5">
-          <nav className="flex flex-col p-4 space-y-2">
-            <Link
-              href="/"
-              onClick={() => setIsMenuOpen(false)}
-              className={`p-3 rounded-lg hover:bg-orange-50 hover:text-orange-600 transition-colors ${
-                pathname === "/" ? "text-orange-600 font-bold bg-orange-50" : "text-gray-600"
-              }`}
-            >
-              Home
-            </Link>
-            <Link
-              href="/about"
-              onClick={() => setIsMenuOpen(false)}
-              className={`p-3 rounded-lg hover:bg-orange-50 hover:text-orange-600 transition-colors ${
-                pathname === "/about" ? "text-orange-600 font-bold bg-orange-50" : "text-gray-600"
-              }`}
-            >
-              About Us
-            </Link>
-            <Link
-              href="/services"
-              onClick={() => setIsMenuOpen(false)}
-              className={`p-3 rounded-lg hover:bg-orange-50 hover:text-orange-600 transition-colors ${
-                pathname === "/services"
-                  ? "text-orange-600 font-bold bg-orange-50"
-                  : "text-gray-600"
-              }`}
-            >
-              Services
-            </Link>
-            <Link
-              href="https://www.facebook.com/samarteducarenursery"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsMenuOpen(false)}
-              className="p-3 rounded-lg hover:bg-orange-50 hover:text-orange-600 transition-colors text-gray-600"
-            >
-              Promotion
-            </Link>
-            <Link
-              href="/careers"
-              onClick={() => setIsMenuOpen(false)}
-              className={`p-3 rounded-lg hover:bg-orange-50 hover:text-orange-600 transition-colors ${
-                pathname === "/careers" ? "text-orange-600 font-bold bg-orange-50" : "text-gray-600"
-              }`}
-            >
-              Careers
-            </Link>
-            <Link
-              href="/contact"
-              onClick={() => setIsMenuOpen(false)}
-              className={`p-3 rounded-lg hover:bg-orange-50 hover:text-orange-600 transition-colors ${
-                pathname === "/contact" ? "text-orange-600 font-bold bg-orange-50" : "text-gray-600"
-              }`}
-            >
-              Contact
-            </Link>
-          </nav>
-        </div>
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label="เมนูหลัก"
+          className="wrap flex flex-col items-start pb-5 text-lg lg:hidden"
+        >
+          {items}
+        </nav>
       )}
     </header>
   );
